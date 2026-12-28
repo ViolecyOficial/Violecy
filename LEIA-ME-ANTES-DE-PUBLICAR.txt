@@ -1,0 +1,50 @@
+VIOLECY — SITE + PAINEL ADMINISTRATIVO (VERCEL + GITHUB)
+
+ESTA VERSÃO NÃO UTILIZA SUPABASE.
+O GitHub armazena rascunhos, conteúdo publicado e imagens. A Vercel hospeda o site e executa as funções privadas de autenticação e gravação.
+
+1. PREPARAR O GITHUB
+- Crie um repositório GitHub para o site e envie TODO o conteúdo desta pasta para a branch main (ou a branch definida em GITHUB_BRANCH).
+- Mantenha o repositório conectado ao projeto da Vercel para que commits novos iniciem deploys automaticamente.
+- Crie um Fine-grained Personal Access Token no GitHub, limitado SOMENTE a esse repositório, com Repository permissions > Contents: Read and write. Não habilite permissões de administração.
+- O token é secreto: nunca o coloque em arquivos do site, no GitHub ou em mensagens.
+
+2. CONFIGURAR A VERCEL
+Em Project > Settings > Environment Variables, crie estas variáveis para Production, Preview e Development conforme necessário:
+- ADMIN_EMAIL: comercial.violecy@gmail.com (já definido como administrador principal).
+- ADMIN_PASSWORD: crie uma senha forte, exclusiva e com pelo menos 14 caracteres. Não reutilize senha de outros serviços. O e-mail já está definido como comercial.violecy@gmail.com.
+- SESSION_SECRET: string aleatória longa, com no mínimo 32 caracteres. Gere localmente, por exemplo: openssl rand -base64 48
+- GITHUB_TOKEN: token Fine-grained descrito acima.
+- GITHUB_OWNER: usuário ou organização proprietária do repositório.
+- GITHUB_REPO: nome exato do repositório.
+- GITHUB_BRANCH: branch publicada (normalmente main).
+Depois de salvar as variáveis, faça Redeploy do projeto. Não compartilhe esses valores.
+
+3. ACESSAR
+- Abra https://SEU-DOMINIO/admin
+- Entre com comercial.violecy@gmail.com e a senha que você definir em ADMIN_PASSWORD.
+- Escolha Início, Sobre, Serviços, Portfólio ou Contato.
+- Clique em um texto ou imagem na prévia, edite e ajuste o enquadramento.
+- Salvar rascunho grava em content/draft.json no GitHub.
+- Publicar alterações grava em content/site-content.json no GitHub. O commit dispara um novo deploy da Vercel.
+
+SEGURANÇA
+- Senha, segredo de sessão e token GitHub existem somente nas variáveis de ambiente da Vercel, nunca no navegador.
+- A sessão usa cookie HttpOnly, Secure e SameSite=Strict, com validade de 8 horas.
+- As rotas de gravação exigem sessão válida e conferência de origem.
+- O token GitHub deve ter acesso apenas ao repositório deste site e permissão Contents read/write.
+- Ative autenticação em dois fatores (2FA) na sua conta GitHub e Vercel.
+- Não publique o arquivo .env.example com valores reais. Não crie arquivo .env com segredos dentro do repositório.
+- A limitação de tentativas de login desta versão é uma proteção básica em memória da função; para proteção adicional contra ataques automatizados, ative as regras de Firewall/Rate Limiting da Vercel.
+
+IMAGENS
+- JPG, PNG ou WebP, até 3 MB por imagem enviada pelo painel.
+- As novas imagens são gravadas em assets/uploads no GitHub.
+- O commit da imagem também pode iniciar deploy automático. Após publicar, aguarde o deploy da Vercel concluir para que o novo caminho da imagem esteja disponível no site público.
+
+IMPORTANTE SOBRE O FUNCIONAMENTO
+- Vercel e GitHub não oferecem banco de dados transacional. Nesta solução, o próprio repositório funciona como armazenamento versionado do conteúdo.
+- Cada salvamento/publicação gera commits no GitHub. Isso mantém histórico e permite reverter alterações pelo histórico do repositório.
+- O conteúdo público é lido pela função /api/public-content; o token do GitHub nunca é enviado ao visitante.
+- O painel visual edita textos e imagens já existentes no HTML. Alterações futuras na estrutura do HTML podem exigir atualização dos seletores do editor.
+- A integração de publicação depende de o projeto Vercel estar conectado ao repositório e à branch configurada.
