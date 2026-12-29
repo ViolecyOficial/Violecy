@@ -21,7 +21,10 @@ Em Project > Settings > Environment Variables, crie estas variáveis para Produc
 Depois de salvar as variáveis, faça Redeploy do projeto. Não compartilhe esses valores.
 
 3. ACESSAR
-- Abra https://SEU-DOMINIO/admin
+- Abra https://SEU-DOMINIO/#admin digitando #admin manualmente na barra de endereços. Não existe link administrativo no site público.
+- O link “Voltar ao site oficial” na tela de login e “Ver site oficial” no painel levam à página pública.
+- Teste os links com o projeto executado na Vercel ou via vercel dev, não abrindo o HTML diretamente pelo explorador de arquivos.
+- Na Vercel, mantenha vercel.json na raiz configurada do projeto. A rota interna /admin carrega o painel dentro de /#admin; se aberta diretamente ela redireciona à rota por hash. O hash é discreto, não é uma senha: as APIs administrativas mantêm a verificação de login.
 - Entre com comercial.violecy@gmail.com e a senha que você definir em ADMIN_PASSWORD.
 - Escolha Início, Sobre, Serviços, Portfólio ou Contato.
 - Clique em um texto ou imagem na prévia, edite e ajuste o enquadramento.

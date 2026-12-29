@@ -64,6 +64,22 @@ function renderProjects() {
 
 function navigate() {
   const requestedId = location.hash.replace('#', '') || 'inicio';
+  // A rota administrativa não aparece em nenhum menu ou link público.
+  const isAdminRoute = requestedId === 'admin' && window.self === window.top && location.pathname === '/';
+  const existingAdminFrame = document.getElementById('adminRouteFrame');
+  document.documentElement.classList.toggle('admin-route-open', isAdminRoute);
+  document.body.classList.toggle('admin-route-active', isAdminRoute);
+  if (isAdminRoute) {
+    if (!existingAdminFrame) {
+      const panel = document.createElement('iframe');
+      panel.id = 'adminRouteFrame';
+      panel.title = 'Painel administrativo da Violecy';
+      panel.src = '/admin';
+      document.body.append(panel);
+    }
+    return;
+  }
+  existingAdminFrame?.remove();
   const target = $('#' + CSS.escape(requestedId));
   const page = target?.classList.contains('page') ? target : $('#inicio');
   $$('.page').forEach(item => item.classList.toggle('active-page', item === page));

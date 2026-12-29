@@ -1,4 +1,12 @@
 (()=>{
+ // A entrada canônica é /#admin. O servidor continua validando a sessão em cada API.
+ if(window.self===window.top){window.location.replace('/#admin');return;}
+ try{
+   if(window.parent.location.origin!==location.origin||window.parent.location.pathname!=='/'||window.parent.location.hash!=='#admin'){
+     document.body.replaceChildren();return;
+   }
+ }catch{document.body.replaceChildren();return;}
+
  const $=id=>document.getElementById(id);const state={page:'inicio',kind:'all',inventory:[],selected:null,content:{texts:{},images:{}},previewImages:{},dirty:false};
  const names={inicio:'Início',sobre:'Sobre',servicos:'Serviços',portfolio:'Portfólio',contato:'Contato'};
  const say=(m,c='')=>{$('saveState').textContent=m;$('saveState').className=`state ${c}`};
